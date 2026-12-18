@@ -22,13 +22,12 @@
       <div class="section"># sessions</div>
       <ul id="services"></ul>
 
-      <div class="section"># keys</div>
-      <dl class="keys">
-        <dt>^K</dt><dd>příkazy</dd>
-        <dt>^1-9</dt><dd>přepnout</dd>
-        <dt>^Tab</dt><dd>další</dd>
-        <dt>^R</dt><dd>reload</dd>
-        <dt>F11</dt><dd>fullscreen</dd>
+      <div class="section"># status</div>
+      <dl class="kv">
+        <dt>unread</dt><dd id="st-unread">0</dd>
+        <dt>net</dt><dd id="st-net">online</dd>
+        <dt>notif</dt><dd id="st-dnd">on</dd>
+        <dt>theme</dt><dd id="st-theme">phosphor</dd>
       </dl>
 
       <div class="spacer"></div>
@@ -36,7 +35,7 @@
     </nav>
 
     <section id="views">
-      <div id="pane-head"><span id="pane-title">┌─ whatsapp</span><span id="pane-line"></span><span id="pane-url" class="dim"></span></div>
+      <div id="pane-head"><span id="pane-title">┌─[ whatsapp ]</span><span id="pane-line"></span><span id="pane-url" class="dim"></span></div>
       <div id="stack"></div>
     </section>
   </div>
@@ -49,8 +48,10 @@
     <span id="net"></span>
     <span id="clock"></span>
   </footer>
+  <footer id="fkeys"></footer>
 
-  <div id="palette" class="hidden" role="dialog" aria-label="Příkazy">
+  <!-- F8: příkazy -->
+  <div id="palette" class="overlay hidden" role="dialog" aria-label="Příkazy">
     <div class="pal-box">
       <div class="pal-input"><span class="accent">:</span><input id="pal-input" spellcheck="false" autocomplete="off" /></div>
       <ul id="pal-list"></ul>
@@ -58,9 +59,29 @@
     </div>
   </div>
 
-  <div id="boot"><pre id="boot-log"></pre></div>
+  <!-- F9: nastavení -->
+  <div id="settings" class="overlay hidden" role="dialog" aria-label="Nastavení">
+    <div class="win">
+      <div class="win-title"><span>┤ setup ├</span><span class="dim">Esc / F9 zavřít · změny se ukládají hned</span></div>
+      <div class="win-body">
+        <ul id="set-tabs"></ul>
+        <div id="set-pane"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- F10: nápověda -->
+  <div id="help" class="overlay hidden" role="dialog" aria-label="Nápověda">
+    <div class="win help-win">
+      <div class="win-title"><span>┤ help ├</span><span class="dim">Esc / F10 zavřít</span></div>
+      <div class="win-body help-body" id="help-body"></div>
+    </div>
+  </div>
+
+  <div id="boot" class="gone"><pre id="boot-log"></pre></div>
   <div id="crt" aria-hidden="true"></div>
 
+  <script src="skin.js"></script>
   <script src="renderer.js"></script>
 </body>
 </html>

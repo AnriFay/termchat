@@ -1,8 +1,7 @@
 name: release
 
+# Sestaví Windows build (instalátor + zip) a přiloží ho k vydání.
 on:
-  push:
-    tags: ['v*']
   release:
     types: [published]
   workflow_dispatch:
@@ -21,15 +20,28 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run pack:win
+      - name: Installer (NSIS)
+        shell: pwsh
+        run: |
+          $v = node -p "require('./package.json').version"
+          cd build
+          & "C:\Program Files (x86)\NSIS\makensis.exe" /V2 /DVERSION=$v installer.nsi
       - name: Zip
         shell: pwsh
-        run: Compress-Archive -Path dist/termchat-win32-x64 -DestinationPath termchat-win-x64.zip
+        run: |
+          $v = node -p "require('./package.json').version"
+          Copy-Item -Recurse dist/win-unpacked dist/termchat
+          Compress-Archive -Path dist/termchat -DestinationPath "dist/termchat-$v-win-x64.zip"
       - uses: softprops/action-gh-release@v2
-        if: startsWith(github.ref, 'refs/tags/')
+        if: github.event_name == 'release'
         with:
-          files: termchat-win-x64.zip
+          files: |
+            dist/termchat-Setup-*.exe
+            dist/termchat-*-win-x64.zip
       - uses: actions/upload-artifact@v4
-        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        if: github.event_name != 'release'
         with:
           name: termchat-win-x64
-          path: termchat-win-x64.zip
+          path: |
+            dist/termchat-Setup-*.exe
+            dist/termchat-*-win-x64.zip
