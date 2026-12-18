@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:" />
+  <title>termchat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-phosphor">
+  <header id="titlebar">
+    <span class="prompt"><span id="who">user@host</span><span class="dim">:</span><span id="cwd" class="path">~/inbox</span><span class="dim">$</span></span>
+    <span id="cmdline" class="dim"></span><span class="cursor">█</span>
+  </header>
+
+  <div id="main">
+    <nav id="sidebar">
+<pre class="logo"> _                    _         _
+| |_ ___ _ _ _ __  __| |_  __ _| |_
+|  _/ -_) '_| '  \/ _| ' \/ _` |  _|
+ \__\___|_| |_|_|_\__|_||_\__,_|\__|</pre>
+      <div class="section"># sessions</div>
+      <ul id="services"></ul>
+
+      <div class="section"># keys</div>
+      <dl class="keys">
+        <dt>^K</dt><dd>příkazy</dd>
+        <dt>^1-9</dt><dd>přepnout</dd>
+        <dt>^Tab</dt><dd>další</dd>
+        <dt>^R</dt><dd>reload</dd>
+        <dt>F11</dt><dd>fullscreen</dd>
+      </dl>
+
+      <div class="spacer"></div>
+      <div id="sysinfo" class="dim"></div>
+    </nav>
+
+    <section id="views">
+      <div id="pane-head"><span id="pane-title">┌─ whatsapp</span><span id="pane-line"></span><span id="pane-url" class="dim"></span></div>
+      <div id="stack"></div>
+    </section>
+  </div>
+
+  <footer id="statusbar">
+    <span id="mode" class="mode">NORMAL</span>
+    <span id="tabs"></span>
+    <span class="grow"></span>
+    <span id="unread-total"></span>
+    <span id="net"></span>
+    <span id="clock"></span>
+  </footer>
+
+  <div id="palette" class="hidden" role="dialog" aria-label="Příkazy">
+    <div class="pal-box">
+      <div class="pal-input"><span class="accent">:</span><input id="pal-input" spellcheck="false" autocomplete="off" /></div>
+      <ul id="pal-list"></ul>
+      <div id="pal-msg" class="dim"></div>
+    </div>
+  </div>
+
+  <div id="boot"><pre id="boot-log"></pre></div>
+  <div id="crt" aria-hidden="true"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

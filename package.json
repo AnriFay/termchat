@@ -1,0 +1,22 @@
+{
+  "name": "termchat",
+  "productName": "termchat",
+  "version": "0.1.0",
+  "description": "WhatsApp, Messenger a Gmail v jednom okně s terminálovým vzhledem",
+  "main": "src/main.js",
+  "author": "Andrew",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "pack:win": "electron-packager . termchat --platform=win32 --arch=x64 --out=dist --overwrite --prune=true --icon=assets/icon.ico --app-copyright=AnriFay --ignore=^/dist --ignore=^/docs --ignore=^/.github"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "electron": "^45.8.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AnriFay/termchat"
+  }
+}

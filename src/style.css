@@ -1,0 +1,158 @@
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400; src: url(fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2500-25FF; }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400; src: url(fonts/jetbrains-mono-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-024F, U+1E00-1EFF; }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url(fonts/jetbrains-mono-latin-700-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2500-25FF; }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url(fonts/jetbrains-mono-latin-ext-700-normal.woff2) format('woff2'); unicode-range: U+0100-024F, U+1E00-1EFF; }
+
+/* ---------- motivy ---------- */
+:root {
+  --font: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
+  --bar-h: 32px;
+  --status-h: 26px;
+  --side-w: 270px;
+}
+.theme-phosphor { --bg: #070b08; --bg2: #0c140e; --bg3: #12201a; --fg: #b8f5cf; --dim: #4f7a5f; --accent: #33ff99; --accent2: #ffd866; --alert: #ff5f6d; --glow: rgba(51,255,153,.35); --tint: grayscale(1) sepia(1) hue-rotate(85deg) saturate(2.2) brightness(.95); }
+.theme-amber    { --bg: #0d0904; --bg2: #160f06; --bg3: #23180a; --fg: #ffd9a0; --dim: #8a6a3a; --accent: #ffb000; --accent2: #ff7a3d; --alert: #ff4f4f; --glow: rgba(255,176,0,.35);  --tint: grayscale(1) sepia(1) hue-rotate(0deg) saturate(3) brightness(.95); }
+.theme-cyan     { --bg: #050b10; --bg2: #0a141c; --bg3: #102230; --fg: #c4ecff; --dim: #4a7088; --accent: #5ce1ff; --accent2: #b4ff6a; --alert: #ff6b8b; --glow: rgba(92,225,255,.35); --tint: grayscale(1) sepia(1) hue-rotate(160deg) saturate(2.4) brightness(.95); }
+.theme-synth    { --bg: #0d0714; --bg2: #160c22; --bg3: #231436; --fg: #f3d6ff; --dim: #7d5a96; --accent: #ff6ad5; --accent2: #7af6ff; --alert: #ffcc4d; --glow: rgba(255,106,213,.35); --tint: grayscale(1) sepia(1) hue-rotate(270deg) saturate(2.6) brightness(.95); }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 13px/1.5 var(--font);
+  display: grid; grid-template-rows: var(--bar-h) 1fr var(--status-h);
+  user-select: none;
+}
+.dim { color: var(--dim); }
+.accent { color: var(--accent); }
+::selection { background: var(--accent); color: var(--bg); }
+
+/* ---------- titulek = příkazová řádka ---------- */
+#titlebar {
+  -webkit-app-region: drag;
+  display: flex; align-items: center; gap: 0;
+  padding: 0 calc(140px + 12px) 0 14px; /* vpravo místo pro tlačítka Windows */
+  border-bottom: 1px solid var(--bg3);
+  white-space: nowrap; overflow: hidden;
+}
+#who { color: var(--accent); font-weight: 700; text-shadow: 0 0 8px var(--glow); }
+.path { color: var(--accent2); }
+#cmdline { margin-left: 8px; }
+.cursor { margin-left: 4px; color: var(--accent); animation: blink 1.05s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- layout ---------- */
+#main { display: grid; grid-template-columns: var(--side-w) 1fr; min-height: 0; }
+
+#sidebar {
+  display: flex; flex-direction: column;
+  padding: 10px 12px; gap: 6px;
+  border-right: 1px solid var(--bg3);
+  background: var(--bg);
+  overflow: hidden;
+}
+.logo { margin: 0 0 6px; font-size: 10.5px; line-height: 1.1; letter-spacing: 0; color: var(--accent); text-shadow: 0 0 6px var(--glow); }
+.section { color: var(--dim); margin-top: 10px; }
+
+#services { list-style: none; margin: 0; padding: 0; }
+#services li {
+  display: flex; align-items: center; gap: 8px;
+  padding: 3px 6px; margin: 0 -6px; cursor: pointer;
+  border-left: 2px solid transparent;
+}
+#services li:hover { background: var(--bg2); }
+#services li.active { background: var(--bg3); border-left-color: var(--accent); }
+#services li.active .name { color: var(--accent); text-shadow: 0 0 8px var(--glow); }
+#services .idx { color: var(--dim); }
+#services .name { flex: 0 0 auto; }
+#services .dots { flex: 1; overflow: hidden; color: var(--bg3); white-space: nowrap; }
+#services .dots::before { content: '..................................................'; }
+#services .count { color: var(--dim); min-width: 2ch; text-align: right; }
+#services li.has-unread .count { color: var(--bg); background: var(--accent2); padding: 0 5px; font-weight: 700; }
+#services .spin { color: var(--accent2); width: 1ch; }
+
+.keys { display: grid; grid-template-columns: 5ch 1fr; gap: 0 8px; margin: 0; }
+.keys dt { color: var(--accent); }
+.keys dd { margin: 0; color: var(--dim); }
+.spacer { flex: 1; }
+#sysinfo { font-size: 11px; white-space: pre; }
+
+/* ---------- panel se službou ---------- */
+#views { display: grid; grid-template-rows: 24px 1fr; min-width: 0; min-height: 0; padding: 0 8px 8px; }
+#pane-head { display: flex; align-items: center; gap: 8px; color: var(--accent); white-space: nowrap; overflow: hidden; }
+#pane-line { flex: 1; border-top: 1px solid var(--bg3); height: 0; }
+#stack {
+  position: relative; min-height: 0;
+  border: 1px solid var(--bg3); border-top: none;
+  box-shadow: 0 0 0 1px var(--bg), 0 0 24px -12px var(--glow) inset;
+}
+#stack webview {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  visibility: hidden; background: #111;
+}
+#stack webview.active { visibility: visible; }
+body.tint #stack webview { filter: var(--tint); }
+
+/* ---------- stavový řádek ---------- */
+#statusbar {
+  display: flex; align-items: stretch; gap: 0;
+  background: var(--bg2); border-top: 1px solid var(--bg3);
+  white-space: nowrap; overflow: hidden;
+}
+#statusbar > span { display: flex; align-items: center; padding: 0 10px; }
+.mode { background: var(--accent); color: var(--bg); font-weight: 700; }
+body.cmd .mode { background: var(--accent2); }
+#tabs { gap: 12px; color: var(--dim); }
+#tabs .on { color: var(--accent); }
+#tabs .u { color: var(--accent2); }
+.grow { flex: 1; }
+#unread-total.has { color: var(--accent2); }
+#net.off { color: var(--alert); }
+#clock { background: var(--bg3); color: var(--fg); }
+
+/* ---------- příkazová paleta ---------- */
+#palette {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(0,0,0,.45);
+  display: flex; justify-content: center; align-items: flex-start; padding-top: 14vh;
+}
+#palette.hidden { display: none; }
+.pal-box {
+  width: min(640px, 90vw);
+  background: var(--bg); border: 1px solid var(--accent);
+  box-shadow: 0 0 0 1px var(--bg), 0 0 40px -8px var(--glow);
+}
+.pal-input { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--bg3); font-size: 15px; }
+#pal-input { flex: 1; background: transparent; border: 0; outline: 0; color: var(--fg); font: inherit; caret-color: var(--accent); }
+#pal-list { list-style: none; margin: 0; padding: 4px 0; max-height: 46vh; overflow: auto; }
+#pal-list li { display: flex; gap: 14px; padding: 4px 12px; cursor: pointer; }
+#pal-list li .c { color: var(--accent); min-width: 22ch; }
+#pal-list li .d { color: var(--dim); }
+#pal-list li.sel { background: var(--bg3); }
+#pal-list li.sel .c::before { content: '› '; }
+#pal-msg { padding: 0 12px 8px; min-height: 1em; white-space: pre-wrap; }
+#pal-msg.err { color: var(--alert); }
+
+/* ---------- boot ---------- */
+#boot {
+  position: fixed; inset: 0; z-index: 80; background: var(--bg);
+  padding: 48px 56px; transition: opacity .35s ease;
+}
+#boot.gone { opacity: 0; pointer-events: none; }
+#boot-log { margin: 0; color: var(--fg); font: 13px/1.6 var(--font); }
+#boot-log .ok { color: var(--accent); }
+
+/* ---------- CRT ---------- */
+#crt { position: fixed; inset: 0; pointer-events: none; z-index: 90; display: none; }
+body.crt #crt {
+  display: block;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.18) 2px 3px),
+    radial-gradient(ellipse at center, rgba(0,0,0,0) 60%, rgba(0,0,0,.35) 100%);
+  mix-blend-mode: multiply;
+}
+/* scanlines jen přes rám, ne přes obsah chatů – text zůstane čitelný */
+body.crt #crt { clip-path: polygon(0 0, 100% 0, 100% var(--bar-h), var(--side-w) var(--bar-h), var(--side-w) calc(100% - var(--status-h)), 100% calc(100% - var(--status-h)), 100% 100%, 0 100%); }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-thumb { background: var(--bg3); }
